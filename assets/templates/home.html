@@ -1,0 +1,26 @@
+{{ template "base.html" . }}
+
+{{ define "title" }}{{ .Title }}{{ end }}
+
+{{ define "content" }}
+<section class="hero">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Message }}</p>
+</section>
+
+<!--
+    Example HTMX usage:
+    The button below sends a GET request to /partials/example and swaps the
+    response HTML into #result — no full-page reload required.
+-->
+<div>
+    <button
+        hx-get="/partials/example"
+        hx-target="#result"
+        hx-swap="innerHTML"
+    >
+        Load partial
+    </button>
+    <div id="result"></div>
+</div>
+{{ end }}

@@ -1,0 +1,15 @@
+# Binaries
+/tmp
+app
+
+# Go build cache artefacts
+*.test
+*.out
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+.env

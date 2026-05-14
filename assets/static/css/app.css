@@ -1,0 +1,78 @@
+/* -------------------------------------------------------
+   app.css — starter stylesheet
+   HTMX adds .htmx-request to elements while a request is
+   in-flight; use it to show loading indicators.
+------------------------------------------------------- */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --color-bg: #ffffff;
+    --color-text: #1a1a1a;
+    --color-accent: #2563eb;
+    --color-muted: #6b7280;
+    --max-width: 800px;
+    --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+header {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1rem 2rem;
+}
+
+header nav a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+main {
+    max-width: var(--max-width);
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+footer {
+    border-top: 1px solid #e5e7eb;
+    padding: 1rem 2rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* Hero */
+.hero h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    background: var(--color-accent);
+    color: #fff;
+    border: none;
+    border-radius: 0.375rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* HTMX loading indicator — shown while a request is in-flight */
+button.htmx-request {
+    opacity: 0.6;
+    cursor: wait;
+}
