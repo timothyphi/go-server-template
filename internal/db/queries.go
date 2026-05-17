@@ -12,8 +12,8 @@ import (
 
 // DB wraps a pgxpool.Pool and the embedded query filesystem.
 type DB struct {
-	pool     *pgxpool.Pool
-	queryFS  embed.FS
+	pool    *pgxpool.Pool
+	queryFS embed.FS
 }
 
 // New creates a new DB, connects to Postgres using connString, and stores

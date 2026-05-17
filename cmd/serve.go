@@ -6,7 +6,6 @@ import (
 	"flag"
 	"fmt"
 	"log"
-	"os"
 
 	"github.com/timothyphi/go-template/internal/db"
 	"github.com/timothyphi/go-template/internal/server"
@@ -22,9 +21,9 @@ func runServe(args []string, queryFS embed.FS) error {
 		return err
 	}
 
-	connString := os.Getenv("DATABASE_URL")
-	if connString == "" {
-		return fmt.Errorf("DATABASE_URL environment variable is not set")
+	connString, err := db.PostgresConnString()
+	if err != nil {
+		return fmt.Errorf("failed to build connection string: %w", err)
 	}
 
 	database, err := db.New(context.Background(), connString, queryFS)

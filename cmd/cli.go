@@ -37,6 +37,7 @@ Commands:
   serve     Start the HTTP server
   migrate   Run database migrations
 
-Run 'app <command> -h' for command-specific help.`)
+	help | -h | --help
+	          prints this help menu`)
 	flag.PrintDefaults()
 }

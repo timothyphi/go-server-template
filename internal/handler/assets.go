@@ -14,12 +14,17 @@ var staticFiles http.FileSystem
 func Init(tmplFS fs.FS, staticFS fs.FS) {
 	var err error
 
-	templates, err = template.ParseFS(tmplFS, "assets/templates/*.html", "assets/templates/partials/*.html")
+	templates, err = template.ParseFS(
+		tmplFS,
+		"browser/templates/*.html",
+		"browser/templates/pages/*.html",
+		"browser/templates/partials/*.html",
+	)
 	if err != nil {
 		panic("handler: failed to parse templates: " + err.Error())
 	}
 
-	sub, err := fs.Sub(staticFS, "assets/static")
+	sub, err := fs.Sub(staticFS, "browser/static")
 	if err != nil {
 		panic("handler: could not sub staticFS: " + err.Error())
 	}
